@@ -1,0 +1,13 @@
+{
+  "name": "detective-logico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego de cartas para entrenar deducción natural",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node pruebas/motor.js && node pruebas/solidez.js && node pruebas/hipotesis.js",
+    "test:navegador": "node pruebas/bot.js && node pruebas/curso.js && node pruebas/seguridad.js && node pruebas/recarga.js"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

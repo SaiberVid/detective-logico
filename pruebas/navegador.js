@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');
+module.exports=async(fn,o={})=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800},...o});p.on('pageerror',e=>console.log('PAGEERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('CON',m.text()));for(const f of ['goto','reload']){const o=p[f].bind(p);p[f]=async(...a)=>{const r=await o(...a);await p.waitForTimeout(150);if(!process.env.TITULO)await p.evaluate(()=>document.querySelector('[data-start]')?.click());return r}}try{await fn(p,b)}finally{await b.close()}};
